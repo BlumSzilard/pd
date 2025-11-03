@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="generator" content="CoffeeCup HTML Editor (www.coffeecup.com)">
+    <meta name="dcterms.created" content="P, 27 szept. 2013 20:27:19 GMT">
+    <meta name="description" content="">
+    <meta name="keywords" content="">
+    <title>Nouns - Guessing Game</title>
+    
+    <style type="text/css">
+    body {
+      color:#000000;
+      background-color:#a0db8e;
+      font-family: Arial, sans-serif;
+    }
+    a  { color:#0000FF; }
+    a:visited { color:#800080; }
+    a:hover { color:#008000; }
+    a:active { color:#FF0000; }
+	img { width: 250px; height: 250px; border-radius: 15px; display: block; cursor: pointer; }
+	
+	.hangoskep { 
+        float:left; 
+        margin: 10px 10px 10px 10px; 
+        width: 250px; 
+        border-radius: 15px; 
+        position: relative; 
+    }
+	
+    .takaro {
+        position: absolute; 
+        bottom: 0; 
+        left: 0;
+        width: 100%; 
+        height: 40px; /* A felirat magassága */
+        background-color: #a0db8e; /* A háttér színe */
+        border-radius: 0 0 15px 15px; 
+        z-index: 10; 
+        cursor: pointer; 
+    }
+
+    /* ÚJ: Játékvezérlő elemek stílusa */
+    #gameControls {
+        width: 100%;
+        text-align: center;
+        padding: 20px;
+        clear: both;
+    }
+    #startButton {
+        font-size: 20px;
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+    #scoreDisplay {
+        font-size: 24px;
+        font-weight: bold;
+        color: #333;
+        margin-top: 10px;
+        display: none; /* Kezdetben rejtett */
+    }
+    </style>
+    </head>
+  <body>
+  
+    <div id="gameControls">
+        <button id="startButton">Start Game</button>
+        <div id="scoreDisplay"></div>
+    </div>
+  
+	<div id="01" class="hangoskep">
+		<img src="01.jpg" id="01_kep" onclick="checkAnswer('01')" />
+        <div id="01_takaro" class="takaro" onclick="checkAnswer('01')"></div>
+		<audio id="01_hang" preload="auto">
+		   <source src="01.ogg" />
+		   <source src="01.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+  
+	<div id="02" class="hangoskep">
+		<img src="02.jpg" id="02_kep" onclick="checkAnswer('02')" />
+        <div id="02_takaro" class="takaro" onclick="checkAnswer('02')"></div>
+		<audio id="02_hang" preload="auto">
+		   <source src="02.ogg" />
+		   <source src="02.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+	<div id="03" class="hangoskep">
+		<img src="03.jpg" id="03_kep" onclick="checkAnswer('03')" />
+        <div id="03_takaro" class="takaro" onclick="checkAnswer('03')"></div>
+		<audio id="03_hang" preload="auto">
+		   <source src="03.ogg" />
+		   <source src="03.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+
+	<div id="04" class="hangoskep">
+		<img src="04.jpg" id="04_kep" onclick="checkAnswer('04')" />
+        <div id="04_takaro" class="takaro" onclick="checkAnswer('04')"></div>
+		<audio id="04_hang" preload="auto">
+		   <source src="04.ogg" />
+		   <source src="04.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+	<div id="05" class="hangoskep">
+		<img src="05.jpg" id="05_kep" onclick="checkAnswer('05')" />
+        <div id="05_takaro" class="takaro" onclick="checkAnswer('05')"></div>
+		<audio id="05_hang" preload="auto">
+		   <source src="05.ogg" />
+		   <source src="05.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+	<div id="06" class="hangoskep">
+		<img src="06.jpg" id="06_kep" onclick="checkAnswer('06')" />
+        <div id="06_takaro" class="takaro" onclick="checkAnswer('06')"></div>
+		<audio id="06_hang" preload="auto">
+		   <source src="06.ogg" />
+		   <source src="06.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+	
+	<div id="07" class="hangoskep">
+		<img src="07.jpg" id="07_kep" onclick="checkAnswer('07')" />
+        <div id="07_takaro" class="takaro" onclick="checkAnswer('07')"></div>
+		<audio id="07_hang" preload="auto">
+		   <source src="07.ogg" />
+		   <source src="07.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+	<div id="08" class="hangoskep">
+		<img src="08.jpg" id="08_kep" onclick="checkAnswer('08')" />
+        <div id="08_takaro" class="takaro" onclick="checkAnswer('08')"></div>
+		<audio id="08_hang" preload="auto">
+		   <source src="08.ogg" />
+		   <source src="08.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+  
+	<div id="09" class="hangoskep">
+		<img src="09.jpg" id="09_kep" onclick="checkAnswer('09')" />
+        <div id="09_takaro" class="takaro" onclick="checkAnswer('09')"></div>
+		<audio id="09_hang" preload="auto">
+		   <source src="09.ogg" />
+		   <source src="09.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+
+	<div id="10" class="hangoskep">
+		<img src="10.jpg" id="10_kep" onclick="checkAnswer('10')" />
+        <div id="10_takaro" class="takaro" onclick="checkAnswer('10')"></div>
+		<audio id="10_hang" preload="auto">
+		   <source src="10.ogg" />
+		   <source src="10.mp3" />
+		   <p>A böngésző nem támogatja az audio elemet.</p>
+		   </audio>
+	</div>
+
+    <audio id="yes_sound" preload="auto">
+        <source src="yes.ogg" />
+        <source src="yes.mp3" />
+    </audio>
+    <audio id="wrong_sound" preload="auto">
+        <source src="wrong.ogg" />
+        <source src="wrong.mp3" />
+    </audio>
+
+	
+	<script>
+        // A játékban szereplő összes szó azonosítója
+        const wordList = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
+        let taskQueue = []; // A feladatok véletlenszerű sorrendje
+        let currentWordId = null; // Az aktuálisan keresett szó
+        
+        // Pontozás
+        let wrongAttempts = 0;
+        let startTime = 0;
+        
+        // Játék állapota
+        let gameInProgress = false;
+
+        // Hangeffektek
+        let yesSound, wrongSound, scoreDisplay, startButton;
+
+        // A szkript csak akkor fut le, ha az oldal betöltődött
+        document.addEventListener('DOMContentLoaded', function() {
+            // Elemek inicializálása
+            yesSound = document.getElementById('yes_sound');
+            wrongSound = document.getElementById('wrong_sound');
+            scoreDisplay = document.getElementById('scoreDisplay');
+            startButton = document.getElementById('startButton');
+            
+            // Eseménykezelő a Start gombhoz
+            startButton.addEventListener('click', startGame);
+        });
+
+        /**
+         * A játék indítása: lenulláz mindent és elindítja az első feladatot
+         */
+        function startGame() {
+            // Játékállapot beállítása
+            gameInProgress = true;
+            wrongAttempts = 0;
+            startTime = new Date(); // Időmérés indítása
+
+            // Felület visszaállítása
+            scoreDisplay.style.display = 'none';
+            startButton.style.display = 'none';
+            
+            // Összes takaró doboz visszaállítása (láthatóvá tétele)
+            for (const id of wordList) {
+                const takaro = document.getElementById(id + '_takaro');
+                if (takaro) {
+                    takaro.style.display = 'block';
+                }
+            }
+            
+            // Feladatsor megkeverése
+            taskQueue = shuffleArray([...wordList]);
+            
+            // Következő feladat indítása
+            nextTask();
+        }
+
+        /**
+         * Fisher-Yates keverő algoritmus
+         */
+        function shuffleArray(array) {
+            for (let i = array.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [array[i], array[j]] = [array[j], array[i]];
+            }
+            return array;
+        }
+
+        /**
+         * A következő feladat (hang) lejátszása
+         */
+        function nextTask() {
+            if (taskQueue.length === 0) {
+                // Nincs több feladat, vége a játéknak
+                endGame();
+                return;
+            }
+            
+            // Vesz egy feladatot a sorból
+            currentWordId = taskQueue.pop();
+            
+            // Lejátssza a hangot
+            const audio = document.getElementById(currentWordId + '_hang');
+            if (audio) {
+                audio.currentTime = 0;
+                audio.play();
+            } else {
+                console.error("Hiányzó hangfájl: " + currentWordId);
+                // Ha hiba van, automatikusan a következőre ugrik
+                nextTask();
+            }
+        }
+
+        /**
+         * A felhasználó kattintását ellenőrzi
+         * Ezt a funkciót hívja meg az összes kép és takaró.
+         */
+        function checkAnswer(clickedId) {
+            // Ne csináljon semmit, ha a játék nem fut, vagy épp a két feladat között vagyunk
+            if (!gameInProgress || !currentWordId) {
+                return;
+            }
+
+            // Ellenőrzi, hogy a már kitalált képre kattintott-e
+            // (Ha a takaró már 'none', akkor az már ki lett találva)
+            const takaro = document.getElementById(clickedId + '_takaro');
+            if (takaro && takaro.style.display === 'none' && clickedId !== currentWordId) {
+                 // Ha egy már kitalált, de HIBÁS képre kattint, az is hiba
+                 wrongSound.currentTime = 0;
+                 wrongSound.play();
+                 wrongAttempts++;
+                 return;
+            }
+
+            if (clickedId === currentWordId) {
+                // HELYES VÁLASZ
+                yesSound.currentTime = 0;
+                yesSound.play();
+                
+                // Takaró eltüntetése
+                document.getElementById(currentWordId + '_takaro').style.display = 'none';
+                
+                // Várunk 1 másodpercet a következő feladat előtt
+                currentWordId = null; // Megakadályozza a dupla kattintást a szünetben
+                setTimeout(nextTask, 1000); 
+                
+            } else {
+                // HIBÁS VÁLASZ
+                wrongSound.currentTime = 0;
+                wrongSound.play();
+                wrongAttempts++; // Növeljük a hibás próbálkozások számát
+            }
+        }
+
+        /**
+         * A játék befejezése és a pontszám kiszámítása
+         */
+        function endGame() {
+            gameInProgress = false;
+            currentWordId = null;
+            
+            // Időmérés leállítása és számítás
+            const endTime = new Date();
+            const elapsedSeconds = Math.round((endTime - startTime) / 1000);
+            
+            // Pontszámítás: 200 - (hibák * 5) - (eltelt másodpercek)
+            let finalScore = 200 - (wrongAttempts * 5) - elapsedSeconds;
+
+            // Negatív pontszám ne legyen
+            if (finalScore < 0) {
+                finalScore = 0;
+            }
+            
+            // Eredmény megjelenítése
+            scoreDisplay.innerHTML = `Gratulálok, végeztél!<br>Pontszámod: ${finalScore}<br>(Hibák: ${wrongAttempts}, Idő: ${elapsedSeconds}s)`;
+            scoreDisplay.style.display = 'block';
+            
+            // Start gomb újra látható
+            startButton.style.display = 'block';
+            startButton.innerHTML = 'Újrapróbálkozás';
+        }
+
+    </script>
+	
+  </body>
+</html>
